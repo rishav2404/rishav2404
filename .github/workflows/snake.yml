@@ -2,7 +2,7 @@ name: Generate snake animation
 
 on:
   schedule: # execute every 6 hours
-    - cron: "0 */6 * * *"
+    - cron: "0 */12 * * *"
 
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: generate snake.svg
         uses: Platane/snk/svg-only@v3
@@ -31,7 +31,7 @@ jobs:
         run: mkdir -p dist
 
       - name: push snake.svg to the output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@v5.1.0
         with:
           target_branch: output
           build_dir: dist
